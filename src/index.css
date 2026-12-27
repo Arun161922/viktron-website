@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette: midnight black, pure white, lime */
+  --color-midnight: #0b0b0c;
+  --color-surface: #151517;
+  --color-lime: #c6f432;
+  --color-line-dark: rgba(255, 255, 255, 0.1);
+
+  /* Montserrat is the typeface of the VIKTRON logo: headings, wordmark, figures */
+  --font-display: "Montserrat", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@theme inline {
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-blink-cursor: blink-cursor 1.2s step-end infinite;
+
+  @keyframes blink-cursor {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-midnight);
+    color: #ffffff;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-midnight);
+    color: #ffffff;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-midnight);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Page and section titles: bold Montserrat, as in the logo wordmark.
+ * Unlayered on purpose so it wins over the font-display / font-bold /
+ * tracking utilities still on those elements.
+ */
+h1.font-display,
+h2.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+/* Lime italic accent words inside titles, e.g. the rotating word */
+.accent-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--color-lime);
+}
+
+/*
+ * Light rays (components/ui/light-rays.tsx). Soft beams sway and breathe on
+ * pure CSS animations; their soft sides come from a gradient mask rather than
+ * a blur filter, so the effect stays cheap enough to run behind every page.
+ */
+.light-rays-glow {
+  position: absolute;
+  inset: 0;
+}
+.light-rays[data-origin='bottom'] .light-rays-glow {
+  background:
+    radial-gradient(60% 42% at 50% 100%, color-mix(in srgb, var(--light-rays-color) 85%, transparent), transparent 72%),
+    radial-gradient(38% 30% at 10% 100%, color-mix(in srgb, var(--light-rays-color) 40%, transparent), transparent 75%),
+    radial-gradient(38% 30% at 90% 100%, color-mix(in srgb, var(--light-rays-color) 40%, transparent), transparent 75%);
+  animation: light-rays-breathe 9s ease-in-out infinite;
+}
+.light-rays[data-origin='top'] .light-rays-glow {
+  opacity: 0.6;
+  background:
+    radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--light-rays-color) 45%, transparent), transparent 70%),
+    radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--light-rays-color) 35%, transparent), transparent 75%);
+}
+.light-ray {
+  position: absolute;
+  left: var(--ray-left);
+  width: var(--ray-width);
+  height: var(--light-rays-length);
+  opacity: calc(var(--ray-intensity) * 0.7);
+  transform: translateX(-50%) rotate(var(--ray-rotate));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+  animation: light-ray-sway var(--ray-duration) ease-in-out var(--ray-delay) infinite;
+  will-change: transform, opacity;
+}
+.light-rays[data-origin='bottom'] .light-ray {
+  bottom: -4%;
+  transform-origin: 50% 100%;
+  background: linear-gradient(
+    to top,
+    var(--light-rays-color),
+    color-mix(in srgb, var(--light-rays-color) 55%, transparent) 50%,
+    transparent
+  );
+}
+.light-rays[data-origin='top'] .light-ray {
+  top: -4%;
+  transform-origin: 50% 0;
+  background: linear-gradient(
+    to bottom,
+    var(--light-rays-color),
+    color-mix(in srgb, var(--light-rays-color) 40%, transparent) 45%,
+    transparent
+  );
+}
+@keyframes light-ray-sway {
+  0%,
+  100% {
+    opacity: calc(var(--ray-intensity) * 0.3);
+    transform: translateX(-50%) rotate(calc(var(--ray-rotate) - var(--ray-swing)));
+  }
+  50% {
+    opacity: var(--ray-intensity);
+    transform: translateX(-50%) rotate(calc(var(--ray-rotate) + var(--ray-swing)));
+  }
+}
+@keyframes light-rays-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-smooth-cursor,
+  body.has-smooth-cursor * {
+    cursor: none !important;
+  }
+  body.has-smooth-cursor input,
+  body.has-smooth-cursor textarea,
+  body.has-smooth-cursor select,
+  body.has-smooth-cursor [contenteditable='true'] {
+    cursor: text !important;
+  }
+}
+
+/* Precision architectural grid pattern (subtle, single-tone) */
+.bg-arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-arch-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.glass-dark {
+  background: rgba(21, 21, 23, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-light {
+  background: rgba(11, 11, 12, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle horizontal scroll container safety */
+.container-viktron {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-viktron {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-viktron {
+    padding-inline: 2.5rem;
+  }
+}
+
