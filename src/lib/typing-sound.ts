@@ -3,22 +3,11 @@
  *
  * Browsers only let a page make sound after the visitor has interacted with it,
  * so `enableTypingSound()` tries to start audio and reports whether it may play;
- * call it again from a click or key press to unlock it for certain.
+ * call it again from a click, tap or key press to unlock it for certain.
  */
-
-const MUTED_KEY = 'viktron_typing_sound_muted';
 
 let context: AudioContext | null = null;
 let noise: AudioBuffer | null = null;
-let muted = readMuted();
-
-function readMuted() {
-  try {
-    return typeof window !== 'undefined' && window.localStorage.getItem(MUTED_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
 
 function getContext(): AudioContext | null {
   if (context) return context;
@@ -38,17 +27,12 @@ function getContext(): AudioContext | null {
 
 /** True when clicks will actually be heard. */
 export function isTypingSoundOn() {
-  return !muted && context?.state === 'running';
-}
-
-/** True when the visitor has switched the sound off. */
-export function isTypingSoundMuted() {
-  return muted;
+  return context?.state === 'running';
 }
 
 /**
  * Starts (or unlocks) audio. Resolves to whether sound can now play: false while
- * the browser still waits for a gesture, or when the visitor has muted it.
+ * the browser still waits for a gesture.
  */
 export async function enableTypingSound(): Promise<boolean> {
   const ctx = getContext();
@@ -70,18 +54,9 @@ export async function enableTypingSound(): Promise<boolean> {
   return isTypingSoundOn();
 }
 
-export function setTypingSoundMuted(value: boolean) {
-  muted = value;
-  try {
-    window.localStorage.setItem(MUTED_KEY, value ? '1' : '0');
-  } catch {
-    // Storage unavailable: the choice lasts for this visit only
-  }
-}
-
 /** Plays one key click; spaces get the deeper thock of a space bar. */
 export function playKeyClick(char = 'a') {
-  if (muted || !context || context.state !== 'running' || !noise) return;
+  if (!context || context.state !== 'running' || !noise) return;
   const ctx = context;
   const now = ctx.currentTime;
   const space = char === ' ';
