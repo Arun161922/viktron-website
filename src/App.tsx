@@ -15,12 +15,13 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
 import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ROUTER_BASENAME } from './lib/base-path';
 
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <SiteDataProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={ROUTER_BASENAME}>
           <LoadingScreen />
           <Routes>
             <Route path="/admin" element={<AdminPage />} />

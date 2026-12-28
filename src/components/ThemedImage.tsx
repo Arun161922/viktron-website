@@ -1,5 +1,6 @@
 import type { SiteImage } from '../data/media';
 import { cn } from '../lib/utils';
+import { withBase } from '../lib/base-path';
 
 interface ThemedImageProps {
   image: SiteImage;
@@ -15,12 +16,14 @@ interface ThemedImageProps {
  * A photo graded to the site theme: mostly desaturated with a faint lime cast
  * and a dark fade at the bottom, easing into full colour on hover.
  */
+const variant = (src: string, width: number) => withBase(`${src}-${width}.webp`);
+
 export function ThemedImage({ image, className, sizes = '(min-width: 1024px) 50vw, 100vw', priority = false }: ThemedImageProps) {
   return (
     <div className={cn('group/img relative isolate overflow-hidden bg-[#151517]', className)}>
       <img
-        src={`${image.src}-800.webp`}
-        srcSet={`${image.src}-800.webp 800w, ${image.src}-1400.webp 1400w`}
+        src={variant(image.src, 800)}
+        srcSet={`${variant(image.src, 800)} 800w, ${variant(image.src, 1400)} 1400w`}
         sizes={sizes}
         alt={image.alt}
         loading={priority ? 'eager' : 'lazy'}

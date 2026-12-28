@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { appPathname } from './base-path';
 
 /** Text typed on the intro screen: the greeting, then the logo wordmark and tagline. */
 export const INTRO_GREETING = 'Hello, welcome to';
@@ -59,5 +60,5 @@ export function useIntroDone(): boolean {
  */
 export function isIntroPending(): boolean {
   if (typeof window === 'undefined' || introFinished) return false;
-  return !window.location.pathname.startsWith('/admin');
+  return !appPathname().startsWith('/admin');
 }

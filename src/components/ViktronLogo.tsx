@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { BrandMark } from './BrandMark';
+import { withBase } from '../lib/base-path';
 
 interface ViktronLogoProps {
   variant?: 'light' | 'dark';
@@ -30,7 +31,7 @@ export function ViktronLogo({
     return (
       <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
         <img
-          src={resolvedSrc}
+          src={withBase(resolvedSrc)}
           alt={company.logo.alt}
           onError={() => setImageFailed(true)}
           className={compact ? 'h-8 w-auto object-contain' : 'h-9 w-auto max-w-[180px] object-contain'}
