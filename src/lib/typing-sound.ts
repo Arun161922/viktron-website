@@ -54,6 +54,11 @@ export async function enableTypingSound(): Promise<boolean> {
   const ctx = getContext();
   if (!ctx) return false;
   if (ctx.state !== 'running') {
+    // iOS Safari only fully unlocks audio once something plays inside the tap itself
+    const silent = ctx.createBufferSource();
+    silent.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+    silent.connect(ctx.destination);
+    silent.start();
     try {
       // Settles once audio may play; a browser that is still waiting for a click
       // may leave it pending, so do not wait on it for long.

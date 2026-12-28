@@ -47,7 +47,7 @@ export function Footer() {
           {/* Column 1: Brand */}
           <div className="lg:col-span-4">
             <Link to="/" aria-label="VIKTRON Home">
-              <ViktronLogo variant="light" />
+              <ViktronLogo variant="light" sizeClassName="h-[46px]" />
             </Link>
             <p className="mt-5 max-w-xs text-[14.5px] leading-relaxed text-white/70">
               {company.tagline}

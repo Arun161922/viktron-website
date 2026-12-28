@@ -1,16 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VIKTRON">
-  <defs>
-    <linearGradient id="split" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="400" y2="0">
-      <stop offset="0.5" stop-color="#FFFFFF"/>
-      <stop offset="0.5" stop-color="#A9AFB8"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>VIKTRON</title>
   <rect width="64" height="64" rx="14" fill="#0B0B0C"/>
-  <g transform="translate(11.13 8) scale(0.13913)" fill="url(#split)">
-    <g transform="translate(-100 -433)">
-      <path d="M112 583 L102 487 L250 435 L398 487 L388 583 L365 583 L373 505 L250 460 L127 505 L135 583 Z"/>
-      <path d="M117 599 L187 599 L212 518 L250 640 L288 518 L313 599 L383 599 L380 618 L300 618 L288 578 L250 702 L212 578 L200 618 L120 618 Z" fill="#C6F432"/>
-      <path d="M127 632 L154 632 Q176.3 698.8 250 748 Q323.7 698.8 346 632 L373 632 Q337.4 723.6 250 776 Q162.6 723.6 127 632 Z"/>
-    </g>
+  <g transform="translate(12.00 16.13) scale(0.18975)">
+    <path fill="#FFFFFF" d="M0 2.5L0 4.9L10.7 35.1L57.9 164.5L102.6 164.9L161.8 3.2L117.1 3L80.3 113.9L44.5 3.5L38 2.4Z"/>
+    <rect x="169.8" y="123.9" width="41.0" height="41.0" fill="#F5451E"/>
   </g>
 </svg>

@@ -1,8 +1,8 @@
 /**
  * LEADERSHIP TEAM (About page, hanging ID cards)
  * ----------------------------------------------
- * PLACEHOLDER entries: the real names were not supplied. Replace each `name`
- * with the person's real name. To print a portrait on the card, drop the image
+ * The founder and developer head are still PLACEHOLDER entries: replace their
+ * `name` with the person's real name. To print a portrait on the card, drop the image
  * into /public/team/ and set `photo`, e.g. photo: '/team/founder.jpg'.
  * Without a photo the card shows a neutral silhouette.
  */
@@ -28,10 +28,12 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: 'VK-002',
-    name: 'Co-Founder Name',
+    name: 'Arun Kumaran B',
     role: 'Co-Founder',
     department: 'Leadership',
     focus: 'Leads operations, project delivery and the day-to-day relationship with clients.',
+    // Head-and-shoulders crop with the studio backdrop recoloured to the site's lime
+    photo: '/team/arun-kumaran-b.webp',
   },
   {
     id: 'VK-003',

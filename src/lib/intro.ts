@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { appPathname } from './base-path';
 
-/** Text typed on the intro screen: the greeting, then the logo wordmark and tagline. */
+/** Intro screen text: the typed greeting, then the logo (wordmark and tagline) it builds. */
 export const INTRO_GREETING = 'Hello, welcome to';
 export const INTRO_BRAND = 'VIKTRON';
 export const INTRO_TAGLINE = 'Technology & Solutions';
@@ -10,20 +10,24 @@ export const INTRO_TAGLINE = 'Technology & Solutions';
 export const INTRO_START_MS = 300;
 /** Time to type each greeting character (ms). */
 export const INTRO_CHAR_MS = 45;
-/** Gap after the greeting while the shield starts drawing, before the wordmark types (ms). */
-export const INTRO_BRAND_DELAY_MS = 450;
-/** Time to type each wordmark / tagline character (ms). */
-export const INTRO_BRAND_CHAR_MS = 75;
+/** Gap after the greeting before the logo starts building (ms). */
+export const INTRO_BRAND_DELAY_MS = 350;
+/** Gap between the logo's wordmark letters rising in (ms). */
+export const INTRO_BRAND_CHAR_MS = 90;
+/** Pause while the orange square lands, before the tagline types (ms). */
+export const INTRO_SQUARE_MS = 420;
+/** Time to type each tagline character (ms). */
 export const INTRO_TAGLINE_CHAR_MS = 32;
 /** How long the finished logo stays readable before the overlay fades (ms). */
-export const INTRO_HOLD_MS = 700;
+export const INTRO_HOLD_MS = 800;
 
 /** How long the intro overlay stays up before fading (ms). */
 export const INTRO_VISIBLE_MS =
   INTRO_START_MS +
   INTRO_GREETING.length * INTRO_CHAR_MS +
   INTRO_BRAND_DELAY_MS +
-  INTRO_BRAND.length * INTRO_BRAND_CHAR_MS +
+  (INTRO_BRAND.length + 1) * INTRO_BRAND_CHAR_MS +
+  INTRO_SQUARE_MS +
   INTRO_TAGLINE.length * INTRO_TAGLINE_CHAR_MS +
   INTRO_HOLD_MS;
 

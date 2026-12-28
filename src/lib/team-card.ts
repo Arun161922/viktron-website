@@ -1,12 +1,14 @@
 import type { TeamMember } from '../data/team';
 import {
-  BRAND_MARK_SPLIT_X,
-  BRAND_MARK_VIEWBOX,
-  BRAND_TONES,
-  SHIELD_BOTTOM_PATH,
-  SHIELD_PULSE_PATH,
-  SHIELD_TOP_PATH,
-} from './brand-mark';
+  BRAND_ORANGE,
+  BRAND_SQUARE,
+  LOGO_HEIGHT,
+  LOGO_WIDTH,
+  TAGLINE_GLYPHS,
+  WORDMARK_HEIGHT,
+  WORDMARK_LETTERS,
+} from './brand-logo';
+import { withBase } from './base-path';
 
 /**
  * Paints the VIKTRON team ID cards (front, back) and the lanyard strap on a
@@ -23,7 +25,12 @@ const LIME = '#C6F432';
 const MONO = '"JetBrains Mono", ui-monospace, monospace';
 const DISPLAY = '"Montserrat", Inter, system-ui, sans-serif';
 
-const SHIELD = [SHIELD_TOP_PATH, SHIELD_PULSE_PATH, SHIELD_BOTTOM_PATH].map((d) => new Path2D(d));
+let logoPaths: { wordmark: Path2D[]; tagline: Path2D[] } | null = null;
+const getLogoPaths = () =>
+  (logoPaths ??= {
+    wordmark: WORDMARK_LETTERS.map((letter) => new Path2D(letter.d)),
+    tagline: TAGLINE_GLYPHS.map((glyph) => new Path2D(glyph.d)),
+  });
 
 let fontsReady: Promise<unknown> | null = null;
 
@@ -49,28 +56,27 @@ function createCanvas(width: number, height: number) {
   return { canvas, ctx };
 }
 
-/** Draws the two-tone VIKTRON shield centred on (x, y), `height` px tall. */
-function drawMark(ctx: CanvasRenderingContext2D, x: number, y: number, height: number, left: string, right: string) {
-  const { x: vx, y: vy, width: vw, height: vh } = BRAND_MARK_VIEWBOX;
-  const scale = height / vh;
+/**
+ * Draws the VIKTRON logo with its top-left corner at (x, y), `width` px wide:
+ * the wordmark in `ink`, the orange square, and optionally the tagline.
+ */
+function drawLogo(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, ink: string, tagline: boolean) {
+  const scale = width / LOGO_WIDTH;
+  const { wordmark, tagline: taglinePaths } = getLogoPaths();
   ctx.save();
-  ctx.translate(x - (vw / 2) * scale, y - height / 2);
+  ctx.translate(x, y);
   ctx.scale(scale, scale);
-  ctx.translate(-vx, -vy);
-  for (const [color, from, to] of [
-    [left, vx, BRAND_MARK_SPLIT_X],
-    [right, BRAND_MARK_SPLIT_X, vx + vw],
-  ] as const) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(from, vy, to - from, vh);
-    ctx.clip();
-    ctx.fillStyle = color;
-    for (const path of SHIELD) ctx.fill(path);
-    ctx.restore();
-  }
+  ctx.fillStyle = ink;
+  // Counters (the holes in O, R, &) are separate contours: even-odd cuts them out
+  for (const path of wordmark) ctx.fill(path, 'evenodd');
+  if (tagline) for (const path of taglinePaths) ctx.fill(path, 'evenodd');
+  ctx.fillStyle = BRAND_ORANGE;
+  ctx.fillRect(BRAND_SQUARE.x, BRAND_SQUARE.y, BRAND_SQUARE.size, BRAND_SQUARE.size);
   ctx.restore();
 }
+
+/** Height in px of the logo drawn `width` px wide. */
+const logoHeight = (width: number, tagline: boolean) => ((tagline ? LOGO_HEIGHT : WORDMARK_HEIGHT) * width) / LOGO_WIDTH;
 
 function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
@@ -110,7 +116,7 @@ function loadPhoto(src: string) {
     image.decoding = 'async';
     image.onload = () => resolve(image);
     image.onerror = () => resolve(null);
-    image.src = src;
+    image.src = withBase(src);
   });
 }
 
@@ -133,13 +139,9 @@ async function paintFront(member: TeamMember) {
   // Lime header band (the card's lanyard slot is punched through it)
   ctx.fillStyle = LIME;
   ctx.fillRect(0, 0, W, 230);
-  drawMark(ctx, 106, 166, 70, BRAND_TONES.onLime.left, BRAND_TONES.onLime.right);
-  ctx.fillStyle = MIDNIGHT;
+  const headerLogoWidth = 300;
+  drawLogo(ctx, 80, 188 - logoHeight(headerLogoWidth, false), headerLogoWidth, MIDNIGHT, false);
   ctx.textBaseline = 'alphabetic';
-  ctx.textAlign = 'left';
-  ctx.font = `800 40px ${DISPLAY}`;
-  ctx.letterSpacing = '4px';
-  ctx.fillText('VIKTRON', 150, 187);
   ctx.textAlign = 'right';
   ctx.font = `500 24px ${MONO}`;
   ctx.letterSpacing = '4px';
@@ -265,18 +267,11 @@ function paintBack() {
   ctx.fillRect(0, 0, W, H);
   drawGrid(ctx, 'rgba(11, 11, 12, 0.07)');
 
-  drawMark(ctx, W / 2, 560, 460, BRAND_TONES.onLime.left, BRAND_TONES.onLime.right);
+  const backLogoWidth = 780;
+  drawLogo(ctx, (W - backLogoWidth) / 2, 620 - logoHeight(backLogoWidth, true) / 2, backLogoWidth, MIDNIGHT, true);
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = MIDNIGHT;
-  ctx.font = `800 104px ${DISPLAY}`;
-  ctx.letterSpacing = '10px';
-  ctx.fillText('VIKTRON', W / 2 + 5, 960);
-  ctx.font = `500 28px ${MONO}`;
-  ctx.letterSpacing = '8px';
-  ctx.fillStyle = 'rgba(11, 11, 12, 0.7)';
-  ctx.fillText('TECHNOLOGY & SOLUTIONS', W / 2 + 4, 1024);
   ctx.letterSpacing = '0px';
   ctx.font = `italic 700 50px ${DISPLAY}`;
   ctx.fillStyle = MIDNIGHT;

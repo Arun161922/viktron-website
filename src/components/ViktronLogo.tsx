@@ -1,24 +1,27 @@
 import { useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
-import { BrandMark } from './BrandMark';
+import { BrandLogo } from './BrandLogo';
 import { withBase } from '../lib/base-path';
+import { cn } from '../lib/utils';
 
 interface ViktronLogoProps {
   variant?: 'light' | 'dark';
+  /** Wordmark only, without the TECHNOLOGY & SOLUTIONS line, for tight spots. */
   compact?: boolean;
+  /** Height of the logo, e.g. "h-[38px]". */
+  sizeClassName?: string;
   className?: string;
 }
 
 /**
- * Renders the official uploaded VIKTRON logo from /public/brand/ when present
- * without altering its proportions or design.
- *
- * Otherwise draws the vector VIKTRON shield mark with the wordmark, in the
- * reversed (white) colours on dark backgrounds or the original navy on light ones.
+ * Renders an uploaded logo file from /public/brand/ when one is configured.
+ * Otherwise draws the vector VIKTRON logo: white on dark backgrounds
+ * (`variant="light"`) or midnight on light ones, with its orange square.
  */
 export function ViktronLogo({
   variant = 'dark',
   compact = false,
+  sizeClassName,
   className = '',
 }: ViktronLogoProps) {
   const { company } = useSiteData();
@@ -42,29 +45,14 @@ export function ViktronLogo({
     );
   }
 
-  const isLight = variant === 'light';
-
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <BrandMark tone={isLight ? 'onDark' : 'onLight'} className={compact ? 'h-8' : 'h-[34px]'} />
-      {!compact && (
-        <span className="flex flex-col leading-none">
-          <span
-            className={`font-display text-[21px] font-extrabold tracking-[0.07em] ${
-              isLight ? 'text-white' : 'text-[#12294A]'
-            }`}
-          >
-            {company.shortName}
-          </span>
-          <span
-            className={`mt-[3px] font-display text-[9.5px] font-medium tracking-[0.02em] ${
-              isLight ? 'text-[#C6F432]' : 'text-[#5A6A7E]'
-            }`}
-          >
-            Technology &amp; Solutions
-          </span>
-        </span>
-      )}
+    <span className={cn('inline-flex items-center select-none', className)}>
+      <BrandLogo
+        tone={variant === 'light' ? 'onDark' : 'onLight'}
+        tagline={!compact}
+        title={company.name}
+        className={sizeClassName ?? (compact ? 'h-[18px]' : 'h-[36px]')}
+      />
     </span>
   );
 }
