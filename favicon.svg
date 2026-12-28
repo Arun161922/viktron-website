@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>VIKTRON</title>
+  <rect width="64" height="64" rx="14" fill="#0B0B0C"/>
+  <g transform="translate(12.00 16.13) scale(0.18975)">
+    <path fill="#FFFFFF" d="M0 2.5L0 4.9L10.7 35.1L57.9 164.5L102.6 164.9L161.8 3.2L117.1 3L80.3 113.9L44.5 3.5L38 2.4Z"/>
+    <rect x="169.8" y="123.9" width="41.0" height="41.0" fill="#F5451E"/>
+  </g>
+</svg>
